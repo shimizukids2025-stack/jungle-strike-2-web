@@ -92,7 +92,32 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<style>
+#fsbtn{position:fixed;left:8px;top:20%;z-index:100;display:none;padding:10px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.55);color:#fff;font:bold 15px sans-serif;touch-action:manipulation}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req || !(navigator.maxTouchPoints > 0)) return;
+  var b = document.createElement('button');
+  b.id = 'fsbtn';
+  b.textContent = '⛶ 全画面';
+  document.body.appendChild(b);
+  function update() { b.style.display = (document.fullscreenElement || document.webkitFullscreenElement) ? 'none' : 'block'; }
+  b.addEventListener('click', function () {
+    Promise.resolve(req.call(el, { navigationUI: 'hide' })).then(function () {
+      if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape');
+    }).catch(function () {}).then(function () {
+      var c = document.querySelector('canvas');
+      if (c) c.focus();
+    });
+  });
+  document.addEventListener('fullscreenchange', update);
+  document.addEventListener('webkitfullscreenchange', update);
+  update();
+});
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +136,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40424272,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40424480,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
